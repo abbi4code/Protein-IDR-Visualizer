@@ -6,7 +6,8 @@ interface SequenceViewerProps {
   idrRegions: IDRRegion[];
 }
 
-// Color palette for different IDR regions (vibrant, accessible colors)
+// ! might remove these color with a single red color
+// Color palette for different IDR regions
 const IDR_COLORS = [
   'text-red-600',      // Region 1: Red
   'text-blue-600',     // Region 2: Blue
@@ -20,8 +21,7 @@ const IDR_COLORS = [
   'text-cyan-600',     // Region 10: Cyan
 ];
 
-// Helper function: Find which IDR region (if any) a given index belongs to
-// Returns the region index, or -1 if not in any IDR
+// Helper fn: Find which IDR region (if any) a given index belongs to
 const getIdrRegionIndex = (index: number, idrRegions: IDRRegion[]): number => {
   return idrRegions.findIndex((region) => index >= region.start && index <= region.end);
 };

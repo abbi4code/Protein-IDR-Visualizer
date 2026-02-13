@@ -41,7 +41,6 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4">
       <div className="max-w-5xl mx-auto">
-        {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
             Intrinsically Disordered Region (IDR) Visualizer
@@ -51,7 +50,6 @@ function App() {
           </p>
         </div>
 
-        {/* Search Input */}
         <ProteinSearchInput
           proteinId={proteinId}
           setProteinId={setProteinId}
@@ -59,7 +57,6 @@ function App() {
           isLoading={isLoading}
         />
 
-        {/* Error Message */}
         {error && <ErrorMessage message={error} />}
 
         {/* Protein Visualization */}
@@ -74,11 +71,8 @@ function App() {
             <IDRRegionDetails idrRegions={selectedProtein.idrRegions} />
           </div>
         )}
-
-        {/* Empty State */}
         {!selectedProtein && !error && !isLoading && <EmptyState />}
 
-        {/* Loading State */}
         {isLoading && (
           <div className="bg-white rounded-lg shadow p-8 text-center">
             <div className="text-blue-600 mb-3">

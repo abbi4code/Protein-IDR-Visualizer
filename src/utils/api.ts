@@ -41,7 +41,6 @@ export const fetchProteinData = async (proteinId: string): Promise<ProteinData> 
     const response = await axios.get<UniProtResponse>(`${API_URL}/${proteinId}.json`);
     const rawData = response.data;
 
-    // Extract IDR regions from features
     const idrRegions: IDRRegion[] = rawData.features
       ? rawData.features
           .filter(
@@ -50,9 +49,11 @@ export const fetchProteinData = async (proteinId: string): Promise<ProteinData> 
               feature.description &&
               feature.description.toLowerCase().includes('disorder')
           )
+          // we need to convert either our program to 1-based or make uniprot 0-based
+          // here, used 0-based
           .map((feature) => ({
-            start: feature.location.start.value - 1, // Convert to 0-based
-            end: feature.location.end.value - 1, // Convert to 0-based
+            start: feature.location.start.value - 1,
+            end: feature.location.end.value - 1, 
             source: feature.evidences?.[0]?.source,
           }))
       : [];
